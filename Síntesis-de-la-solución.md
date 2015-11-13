@@ -6,4 +6,8 @@ Para poder implementar dicho [índice de riesgo], se adicionó un conjunto de co
 
 * webapp: aplicación móvil escrita como una aplicación web. Mediante el uso de [ionic](http://ionicframework.com/) se puede empaquetar como una aplicación para android/iOS.
 * rest: módulo central para la consulta y actualización del índice de riesgo. Está encapsulado como un microservicio con [spring-boot](http://projects.spring.io/spring-boot/) para exponer los servicios públicos (consulta) y privados de administración (recepción de encuestas, actualización del índice de riesgo) mediante una simple RESTful API.
-* crawlers: módulo de recolección de datos. Contiene la implementación de web crawlers encapsulados como [sources de apache flume](https://flume.apache.org/FlumeUserGuide.html#flume-sources)
+* crawlers: módulo de recolección de datos. Contiene la implementación de web crawlers encapsulados como [sources de apache flume](https://flume.apache.org/FlumeUserGuide.html#flume-sources). Su función es obtener la opinión pública sobre empresas/sitios de distintas fuentes (con propósitos demostrativos sólo se implementó para extraer datos del sitio [apestan.com](https://www.apestan.com/), pero es extendible a cualquier otra fuente como twitter, facebook, foros, etc).
+* indexCalculation: proceso encargado del cálculo y actualización del [índice de riesgo] usando los datos recolectados por los [crawlers] y las encuestas recabadas en la aplicación móvil. Nota: para fines demostrativos dentro del prototipo se realizó el cálculo manualmente usando datos de los crawlers, pero la implementación productiva será automatizada y configurable.
+
+
+Acá se puede ver un [demo de la aplicación funcional](https://www.youtube.com/watch?v=MBlYHWENgHA&feature=youtu.be)
