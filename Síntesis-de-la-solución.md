@@ -1,1 +1,9 @@
+Para el cumplimiento del objetivo planteado en el concurso, se creó una aplicación para dispositivos móviles que realiza el cálculo del riesgo (en términos económicos) de proporcionar sus datos personales a terceros. 
+Tomando como base el método del cálculo de riesgo de la convocatoria, se realizó una modificación para agregar el concepto [índice de riesgo] que agrega el conocimiento, experiencia y/o percepción de muchas otras personas con respecto a la empresa/sitio que manejará su información. 
+El concepto anterior se basa en la [teoría de sabiduría de grupos](https://es.wikipedia.org/wiki/Sabidur%C3%ADa_de_los_grupos), que dice que el conocimiento de muchos es más acertado que el de uno solo.
 
+Para poder implementar dicho [índice de riesgo], se adicionó un conjunto de componentes auxiliares para la extracción de datos, el procesamiento, cálculo y consulta de dicho índice. A continuación se muestra una descripción breve de las tareas de cada componente (el detalle técnico de construcción y uso puede ser consultado en el archivo readme.md):
+
+* webapp: aplicación móvil escrita como una aplicación web. Mediante el uso de [ionic](http://ionicframework.com/) se puede empaquetar como una aplicación para android/iOS.
+* rest: módulo central para la consulta y actualización del índice de riesgo. Está encapsulado como un microservicio con [spring-boot](http://projects.spring.io/spring-boot/) para exponer los servicios públicos (consulta) y privados de administración (recepción de encuestas, actualización del índice de riesgo) mediante una simple RESTful API.
+* crawlers: módulo de recolección de datos. Contiene la implementación de web crawlers encapsulados como [sources de apache flume](https://flume.apache.org/FlumeUserGuide.html#flume-sources)
